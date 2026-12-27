@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURAN AUTO — Инженерный автосервис в Шымкенте | Диагностика, ремонт, 3D-развал</title>
+  <meta name="description" content="Премиальный автосервис в Шымкенте (Тамерлановское шоссе, 48Б). Компьютерная диагностика, ремонт ДВС и АКПП, ходовая, 3D развал-схождение, заправка кондиционеров к лету +45°C. Гарантия 12 месяцев." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect x='1.5' y='1.5' width='25' height='25' rx='4' fill='%230D0E11' stroke='%23F3F0EA' stroke-width='1.5'/%3E%3Cpath d='M7 9.5H21M14 9.5V20.5M9.5 16.5L14 12L18.5 16.5' stroke='%23E35B26' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle grain texture overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="TURAN AUTO Шымкент">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 9.5H21M14 9.5V20.5M9.5 16.5L14 12L18.5 16.5" stroke="#E35B26" stroke-width="2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TURAN AUTO</strong>
+          <small>SHYMKENT · SERVICE HUB</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#diagnostics">Узлы авто</a>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Стандарты</a>
+        <a href="#locations">Локация в Шымкенте</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+77770484800" class="header-phone tabular-nums">+7 (777) 048-48-00</a>
+        <button type="button" class="btn btn-primary btn-sm open-booking-btn" id="headerBookBtn">
+          Записаться
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#diagnostics" class="mobile-nav-link">Интерактивная диагностика</a>
+        <a href="#services" class="mobile-nav-link">Услуги и цены</a>
+        <a href="#calculator" class="mobile-nav-link">Калькулятор ТО</a>
+        <a href="#process" class="mobile-nav-link">Как мы работаем</a>
+        <a href="#locations" class="mobile-nav-link">Проезд по Шымкенту</a>
+        <div class="mobile-drawer-footer">
+          <a href="tel:+77770484800" class="mobile-phone tabular-nums">+7 (777) 048-48-00</a>
+          <button type="button" class="btn btn-primary btn-full open-booking-btn">Запись на сервис</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/hero-workshop.jpg" alt="Техцентр TURAN AUTO в Шымкенте — современная зона подъёмников" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <p class="eyebrow reveal-hero">ШЫМКЕНТ · ТАМЕРЛАНОВСКОЕ ШОССЕ, 48Б · 09:00–21:00</p>
+            <h1 class="hero-title reveal-hero">
+              Инженерный автосервис, которому доверяют в&nbsp;Шымкенте
+            </h1>
+            <p class="hero-subtitle reveal-hero">
+              Точная диагностика дилерским оборудованием, ремонт ДВС, АКПП, ходовой и&nbsp;подготовка системы охлаждения к&nbsp;жаре +45°C. Прозрачная смета до начала работ и&nbsp;видео-отчёт в&nbsp;WhatsApp.
+            </p>
+            <div class="hero-cta-row reveal-hero">
+              <button type="button" class="btn btn-primary btn-lg open-booking-btn" id="heroBookBtn">
+                Записаться на подъёмник
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <a href="#calculator" class="btn btn-ghost btn-lg">Рассчитать стоимость</a>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry reveal-hero" aria-label="Статус техцентра">
+            <div class="telemetry-header">
+              <span class="telemetry-code">SHY-HUB // LIVE</span>
+              <span class="telemetry-status">Открыто до 21:00</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="telemetry-num tabular-nums" data-counter="8">0</span>
+                <span class="telemetry-label">постов с подъёмниками</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-num tabular-nums" data-counter="12">0</span>
+                <span class="telemetry-label">мес. гарантия по чеку</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-num tabular-nums">4.9</span>
+                <span class="telemetry-label">рейтинг в 2GIS Шымкент</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-num tabular-nums" data-counter="2">0</span>
+                <span class="telemetry-label">свободных окна сегодня</span>
+              </div>
+            </div>
+            <div class="telemetry-footer">
+              <span>Спецпредложение недели</span>
+              <strong>Комплексная диагностика 42 узлов — 6 000 ₸</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Brand Marquee -->
+      <div class="brand-marquee" aria-label="Обслуживаемые марки автомобилей">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>TOYOTA</span><span>·</span>
+            <span>LEXUS</span><span>·</span>
+            <span>HYUNDAI</span><span>·</span>
+            <span>KIA</span><span>·</span>
+            <span>MERCEDES-BENZ</span><span>·</span>
+            <span>BMW</span><span>·</span>
+            <span>CHEVROLET</span><span>·</span>
+            <span>VOLKSWAGEN</span><span>·</span>
+            <span>SUBARU</span><span>·</span>
+            <span>NISSAN</span><span>·</span>
+            <span>LAND ROVER</span><span>·</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>TOYOTA</span><span>·</span>
+            <span>LEXUS</span><span>·</span>
+            <span>HYUNDAI</span><span>·</span>
+            <span>KIA</span><span>·</span>
+            <span>MERCEDES-BENZ</span><span>·</span>
+            <span>BMW</span><span>·</span>
+            <span>CHEVROLET</span><span>·</span>
+            <span>VOLKSWAGEN</span><span>·</span>
+            <span>SUBARU</span><span>·</span>
+            <span>NISSAN</span><span>·</span>
+            <span>LAND ROVER</span><span>·</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DIAGNOSTIC HOTSPOTS -->
+    <section class="section" id="diagnostics">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">01 / ИНТЕРАКТИВНАЯ КАРТА УЗЛОВ</span>
+            <h2 class="section-title">Нажмите на узел автомобиля, чтобы узнать регламент и цену</h2>
+          </div>
+          <p class="section-lead">
+            Учитываем особенности дорог и климата Южного Казахстана: летний перегрев в пробках по Тауке Хана, пылевые нагрузки и состояние подвески.
+          </p>
+        </div>
+
+        <div class="inspector-layout reveal">
+          <!-- Interactive SVG Blueprint -->
+          <div class="inspector-canvas">
+            <div class="inspector-hud-bar">
+              <span>CHASSIS SCANNER · V2.4</span>
+              <span id="activeNodeCode" class="tabular-nums">NODE: ENGINE-01</span>
+            </div>
+
+            <div class="car-svg-wrap">
+              <svg viewBox="0 0 820 340" class="car-blueprint" role="img" aria-label="Схема автомобиля с интерактивными точками диагностики">
+                <!-- Ground reference line -->
+                <line x1="40" y1="278" x2="780" y2="278" stroke="rgba(243,240,234,0.16)" stroke-width="1" stroke-dasharray="6 6"/>
+                <!-- Clean architectural car side silhouette -->
+                <path d="M98 228 L108 182 C116 164 134 152 174 146 L278 134 L348 92 C372 78 408 74 468 74 L558 76 C598 78 632 96 666 132 L718 144 C736 148 746 162 746 184 L744 228 L704 232 C700 198 672 178 640 178 C608 178 580 198 576 232 L268 232 C264 198 236 178 204 178 C172 178 144 198 140 232 Z"
+                  fill="rgba(255,255,255,0.025)" stroke="rgba(243,240,234,0.45)" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Greenhouse / Windows -->
+                <path d="M304 134 L360 94 C380 84 408 82 454 82 L462 134 Z" fill="rgba(227,91,38,0.05)" stroke="rgba(243,240,234,0.28)" stroke-width="1.2"/>
+                <path d="M476 82 L552 84 C584 86 610 100 636 132 L476 134 Z" fill="rgba(227,91,38,0.05)" stroke="rgba(243,240,234,0.28)" stroke-width="1.2"/>
+                <!-- Body character line -->
+                <path d="M126 178 L272 168 L576 166 L724 174" stroke="rgba(243,240,234,0.2)" stroke-width="1"/>
+                <!-- Front & Rear Wheels -->
+                <g class="blueprint-wheel">
+                  <circle cx="204" cy="232" r="45" fill="#0D0E11" stroke="rgba(243,240,234,0.55)" stroke-width="2"/>
+                  <circle cx="204" cy="232" r="28" fill="none" stroke="rgba(243,240,234,0.28)" stroke-width="1.2"/>
+                  <circle cx="204" cy="232" r="8" fill="none" stroke="rgba(243,240,234,0.35)" stroke-width="1.2"/>
+                </g>
+                <g class="blueprint-wheel">
+                  <circle cx="640" cy="232" r="45" fill="#0D0E11" stroke="rgba(243,240,234,0.55)" stroke-width="2"/>
+                  <circle cx="640" cy="232" r="28" fill="none" stroke="rgba(243,240,234,0.28)" stroke-width="1.2"/>
+                  <circle cx="640" cy="232" r="8" fill="none" stroke="rgba(243,240,234,0.35)" stroke-width="1.2"/>
+                </g>
+                <!-- Internal schematic lines -->
+                <rect x="136" y="156" width="96" height="44" rx="6" fill="none" stroke="rgba(200,159,93,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="278" y="182" width="84" height="34" rx="4" fill="none" stroke="rgba(200,159,93,0.28)" stroke-width="1" stroke-dasharray="3 3"/>
+              </svg>
+
+              <!-- Interactive Hotspot Buttons overlaid accurately -->
+              <button type="button" class="hotspot is-active" style="left: 21%; top: 49%;" data-node="engine" aria-label="Двигатель ДВС">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">ДВС и ГРМ</span>
+              </button>
+
+              <button type="button" class="hotspot" style="left: 14%; top: 58%;" data-node="cooling" aria-label="Охлаждение и кондиционер">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">Кондиционер +45°C</span>
+              </button>
+
+              <button type="button" class="hotspot" style="left: 38%; top: 61%;" data-node="transmission" aria-label="АКПП и вариатор">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">АКПП / Вариатор</span>
+              </button>
+
+              <button type="button" class="hotspot" style="left: 47%; top: 38%;" data-node="electronics" aria-label="Компьютерная диагностика и ЭБУ">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">Автоэлектрика</span>
+              </button>
+
+              <button type="button" class="hotspot" style="left: 25%; top: 72%;" data-node="brakes" aria-label="Тормозная система">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">Тормоза</span>
+              </button>
+
+              <button type="button" class="hotspot" style="left: 78%; top: 69%;" data-node="suspension" aria-label="Ходовая и 3D развал-схождение">
+                <span class="hotspot-ring"></span>
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-tag">Ходовая и 3D-развал</span>
+              </button>
+            </div>
+
+            <div class="inspector-legend">
+              <span>Кликните по точке на схеме или выберите узел:</span>
+              <div class="node-pills" id="nodePills">
+                <button type="button" class="node-pill is-active" data-node="engine">ДВС</button>
+                <button type="button" class="node-pill" data-node="cooling">Кондиционер</button>
+                <button type="button" class="node-pill" data-node="transmission">АКПП</button>
+                <button type="button" class="node-pill" data-node="electronics">Электрика</button>
+                <button type="button" class="node-pill" data-node="brakes">Тормоза</button>
+                <button type="button" class="node-pill" data-node="suspension">Ходовая 3D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Detail Panel -->
+          <div class="inspector-detail" id="inspectorDetail">
+            <div class="detail-top">
+              <span class="detail-badge" id="detailCategory">СИЛОВОЙ АГРЕГАТ</span>
+              <span class="detail-time tabular-nums" id="detailTime">40–60 мин</span>
+            </div>
+            <h3 class="detail-title" id="detailTitle">Диагностика, эндоскопия и ремонт ДВС</h3>
+            <p class="detail-desc" id="detailDesc">
+              Проверяем компрессию, состояние цилиндров видеоэндоскопом, фазы ГРМ и утечки масла. Устраняем масложор на Camry, Tucson, K5 и немецких турбомоторах.
+            </p>
+
+            <div class="detail-checklist" id="detailChecks">
+              <div class="check-item">Видеоэндоскопия камеры сгорания</div>
+              <div class="check-item">Замер давления масла и топлива</div>
+              <div class="check-item">Осмотр цепи/ремня ГРМ и сальников</div>
+            </div>
+
+            <div class="detail-price-box">
+              <div>
+                <span class="price-caption">Стоимость проверки</span>
+                <strong class="detail-price tabular-nums" id="detailPrice">от 8 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-primary" id="inspectorBookBtn">Записаться на проверку</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED SERVICES & WORKSHOP PHOTOGRAPHY -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">02 / НАПРАВЛЕНИЯ СЕРВИСА</span>
+            <h2 class="section-title">Полный цикл обслуживания без поездок по разным СТО</h2>
+          </div>
+          <p class="section-lead">
+            Собственный склад оригинальных расходников и проверенных аналогов (Toyota Genuine, Denso, KYB, Mann, Liqui Moly).
+          </p>
+        </div>
+
+        <!-- Two Editorial Photo Showcases -->
+        <div class="showcase-grid reveal">
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="assets/engine-diagnostics.jpg" alt="Мастер проводит компьютерную диагностику двигателя" loading="lazy" />
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">
+                <span>ПОСТЫ 01–03</span>
+                <span class="tabular-nums">ОТ 6 000 ₸</span>
+              </div>
+              <h3>Компьютерная диагностика и автоэлектрика</h3>
+              <p>Дилерские сканеры для Toyota/Lexus Techstream, Hyundai/Kia GDS, Mercedes Xentry, Bosch KTS. Читаем живые графики, а не просто сбрасываем ошибки.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="assets/alignment-bay.jpg" alt="3D стенд развал-схождения в техцентре Шымкента" loading="lazy" />
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">
+                <span>ПОСТЫ 04–06</span>
+                <span class="tabular-nums">ОТ 8 500 ₸</span>
+              </div>
+              <h3>Ходовая часть и 3D развал-схождение</h3>
+              <p>Лазерный 3D-стенд с точностью до 0.01°, пневмоподвеска, замена сайлентблоков на гидравлическом прессе и проверка амортизаторов после ям.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 6 Clean Architectural Service Cards -->
+        <div class="services-grid reveal">
+          <article class="service-card" data-service-name="ТО и замена масел">
+            <span class="service-num tabular-nums">01</span>
+            <h3>Плановое ТО и замена масел</h3>
+            <p>Замена масла в ДВС, полная аппаратная замена в АКПП/вариаторе, замена фильтров и свечей строго по регламенту.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">работа от 7 000 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="oil">В расчёт →</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-service-name="Климат и охлаждение +45°C">
+            <span class="service-num tabular-nums">02</span>
+            <h3>Кондиционер и охлаждение</h3>
+            <p>Итальянская станция заправки фреона, поиск микроутечек азотом, мойка сотов радиаторов со снятием бампера к лету в Шымкенте.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">от 12 000 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="ac">В расчёт →</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-service-name="Капитальный и текущий ремонт ДВС">
+            <span class="service-num tabular-nums">03</span>
+            <h3>Ремонт ДВС и замена ГРМ</h3>
+            <p>Устранение течей, замена цепей ГРМ, прокладок ГБЦ, восстановление геометрии и динамометрическая сборка в чистом цехе.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">от 25 000 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="engine">В расчёт →</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-service-name="Тормозная система">
+            <span class="service-num tabular-nums">04</span>
+            <h3>Тормозная система</h3>
+            <p>Проточка тормозных дисков без снятия на ступице, замена колодок, ревизия и покраска суппортов, замена тормозной жидкости.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">от 7 500 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="brakes">В расчёт →</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-service-name="Эндоскопия и подбор авто">
+            <span class="service-num tabular-nums">05</span>
+            <h3>Комплексная проверка перед покупкой</h3>
+            <p>Толщиномер, эндоскопия цилиндров, проверка реального пробега в блоках, осмотр геометрии кузова на подъёмнике.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">15 000 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="inspection">В расчёт →</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-service-name="Шумоизоляция и свет">
+            <span class="service-num tabular-nums">06</span>
+            <h3>Автосвет, Bi-LED и электрика</h3>
+            <p>Установка и настройка Bi-LED модулей по ГОСТ, ремонт генераторов и стартеров, поиск скрытых утечек тока.</p>
+            <div class="service-foot">
+              <span class="tabular-nums">от 10 000 ₸</span>
+              <button type="button" class="link-action select-service-btn" data-calc-id="diag">В расчёт →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PRICE CALCULATOR -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">03 / КАЛЬКУЛЯТОР СТОИМОСТИ</span>
+            <h2 class="section-title">Рассчитайте ориентировочный чек за 20 секунд</h2>
+          </div>
+          <p class="section-lead">
+            Фиксируем цену до заезда в бокс. Если в процессе потребуется дополнительная деталь — сначала звоним и отправляем видео.
+          </p>
+        </div>
+
+        <div class="calculator-shell reveal">
+          <div class="calc-controls">
+            <div class="calc-block">
+              <span class="calc-step-label">1. Класс вашего автомобиля</span>
+              <div class="class-selector" id="carClassSelector" role="radiogroup" aria-label="Класс автомобиля">
+                <button type="button" class="class-btn is-active" data-multiplier="1" data-class-name="Седан / Хэтчбек">
+                  <strong>Седан / Хэтчбек</strong>
+                  <span>Camry, Cobalt, K5, Elantra</span>
+                </button>
+                <button type="button" class="class-btn" data-multiplier="1.2" data-class-name="Кроссовер">
+                  <strong>Кроссовер</strong>
+                  <span>Tucson, RAV4, Sportage, RX</span>
+                </button>
+                <button type="button" class="class-btn" data-multiplier="1.45" data-class-name="Рамный внедорожник">
+                  <strong>Внедорожник</strong>
+                  <span>Prado, LC 200/300, LX570</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="calc-step-label">2. Выберите необходимые работы</span>
+              <div class="calc-services-list" id="calcServicesList">
+                <label class="calc-option">
+                  <input type="checkbox" value="diag" data-price="6000" data-mins="40" checked />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Компьютерная диагностика 42 систем</strong>
+                    <small>Сканер + проверка АКБ и генератора</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">6 000 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="oil" data-price="7000" data-mins="45" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Замена масла ДВС и 3 фильтров (работа)</strong>
+                    <small>Смазка резьбы, новое уплотнительное кольцо</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">7 000 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="alignment" data-price="8500" data-mins="50" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>3D развал-схождение (2 оси)</strong>
+                    <small>Осмотр ходовой на люфты перед регулировкой</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">8 500 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="ac" data-price="14000" data-mins="60" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Заправка кондиционера + антибактериальная очистка</strong>
+                    <small>Вакуумация системы и фреон R134a</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">14 000 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="brakes" data-price="12000" data-mins="70" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Проточка передних дисков + обслуживание суппортов</strong>
+                    <small>Устранение биения руля при торможении</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">12 000 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="inspection" data-price="15000" data-mins="80" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Эндоскопия цилиндров + полная проверка подвески</strong>
+                    <small>С фото- и видеоотчётом мастеру или владельцу</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">15 000 ₸</span>
+                </label>
+
+                <label class="calc-option">
+                  <input type="checkbox" value="engine" data-price="25000" data-mins="150" />
+                  <span class="calc-option-box"></span>
+                  <span class="calc-option-info">
+                    <strong>Комплексная мойка радиаторов со снятием + антифриз</strong>
+                    <small>Подготовка к летнему сезону +45°C в Шымкенте</small>
+                  </span>
+                  <span class="calc-option-price tabular-nums">25 000 ₸</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Summary Card -->
+          <aside class="calc-summary">
+            <div class="summary-top">
+              <span>Предварительная смета</span>
+              <span class="summary-class" id="summaryClassLabel">Седан / Хэтчбек</span>
+            </div>
+
+            <div class="summary-total-wrap">
+              <span class="summary-caption">Итого за работы</span>
+              <div class="summary-total tabular-nums" id="calcTotalDisplay">6 000 ₸</div>
+              <p class="summary-note" id="calcDiscountNote">Включает скидку 10% на первый визит</p>
+            </div>
+
+            <label class="discount-toggle">
+              <input type="checkbox" id="firstVisitToggle" checked />
+              <span>Применить скидку 10% (первый визит)</span>
+            </label>
+
+            <div class="summary-metrics">
+              <div>
+                <span>Выбрано услуг</span>
+                <strong id="calcCountDisplay" class="tabular-nums">1</strong>
+              </div>
+              <div>
+                <span>Время в боксе</span>
+                <strong id="calcTimeDisplay" class="tabular-nums">~40 мин</strong>
+              </div>
+            </div>
+
+            <div class="summary-selected-tags" id="calcSelectedTags"></div>
+
+            <button type="button" class="btn btn-primary btn-full btn-lg" id="calcProceedBtn">
+              Зафиксировать смету и записаться
+            </button>
+            <p class="summary-disclaimer">* Расходные материалы (масло, фильтры) подбираются по VIN после согласования.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS & STANDARDS -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">04 / СТАНДАРТ РАБОТЫ</span>
+            <h2 class="section-title">Никаких «сюрпризов» в чеке при выдаче машины</h2>
+          </div>
+          <p class="section-lead">
+            Весь ремонт документируется. Вы видите реальную проблему на видео с подъёмника, даже если уехали по делам в центр.
+          </p>
+        </div>
+
+        <div class="process-grid reveal" id="processTabs">
+          <button type="button" class="process-step is-active" data-step="0">
+            <span class="step-num tabular-nums">01</span>
+            <h3>Приёмка за 5 минут</h3>
+            <p>Защитные чехлы на сиденье и руль, фиксация жалоб и заезд точно ко времени записи без живой очереди.</p>
+          </button>
+
+          <button type="button" class="process-step" data-step="1">
+            <span class="step-num tabular-nums">02</span>
+            <h3>Видео-отчёт в WhatsApp</h3>
+            <p>Мастер снимает изношенные детали прямо на подъёмнике и присылает короткое видео с комментарием.</p>
+          </button>
+
+          <button type="button" class="process-step" data-step="2">
+            <span class="step-num tabular-nums">03</span>
+            <h3>Согласование до тенге</h3>
+            <p>Предлагаем 2–3 варианта запчастей (оригинал и проверенный аналог). Без вашего «ОК» ничего не меняем.</p>
+          </button>
+
+          <button type="button" class="process-step" data-step="3">
+            <span class="step-num tabular-nums">04</span>
+            <h3>Выдача и гарантия 12 мес.</h3>
+            <p>Старые детали складываем в багажник, выдаём заказ-наряд с гарантией до 12 месяцев или 20 000 км пробега.</p>
+          </button>
+        </div>
+
+        <div class="process-spotlight reveal" id="processSpotlight">
+          <div class="spotlight-inner">
+            <span class="spotlight-badge" id="spotlightBadge">ЭТАП 01 · КОНТРОЛЬ ПРИЁМКИ</span>
+            <p id="spotlightText">
+              Сразу после звонка за вами закрепляется персональный мастер-приёмщик и отдельный подъёмник. В зоне ожидания есть кофе, быстрый Wi-Fi и панорамное окно в ремонтный цех.
+            </p>
+          </div>
+          <div class="spotlight-guarantee">
+            <strong class="tabular-nums">100%</strong>
+            <span>прозрачность заказ-наряда</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHYMKENT LOCATIONS & ROUTE MAP -->
+    <section class="section" id="locations">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">05 / ЛОКАЦИЯ И ПРОЕЗД ПО ШЫМКЕНТУ</span>
+            <h2 class="section-title">Удобный заезд без пробок с любого района города</h2>
+          </div>
+          <p class="section-lead">
+            Широкая асфальтированная парковка на 18 машин, эвакуатор по Шымкенту и области за 25–35 минут.
+          </p>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="location-info">
+            <div class="address-card">
+              <span class="address-tag">ОСНОВНОЙ ТЕХЦЕНТР</span>
+              <h3>Тамерлановское шоссе, 48Б</h3>
+              <p>г. Шымкент, Абайский район (ориентир — заезд со стороны ул. Рыскулова, 300 м от кольца)</p>
+              <div class="address-meta">
+                <div>
+                  <span>График работы</span>
+                  <strong class="tabular-nums">Ежедневно, 09:00 – 21:00</strong>
+                </div>
+                <div>
+                  <span>Телефон / WhatsApp</span>
+                  <strong class="tabular-nums">+7 (777) 048-48-00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="routes-block">
+              <span class="routes-label">Выберите ваш район для расчёта маршрута:</span>
+              <div class="route-buttons" id="routeButtons">
+                <button type="button" class="route-btn is-active" data-route="nursat">
+                  <span>мкр. Нурсат / Акимат</span>
+                  <strong class="tabular-nums">~12 мин · 6.4 км</strong>
+                </button>
+                <button type="button" class="route-btn" data-route="plaza">
+                  <span>Центр / Shymkent Plaza</span>
+                  <strong class="tabular-nums">~9 мин · 4.8 км</strong>
+                </button>
+                <button type="button" class="route-btn" data-route="mkr11">
+                  <span>11-й мкр. / Восток</span>
+                  <strong class="tabular-nums">~15 мин · 8.1 км</strong>
+                </button>
+              </div>
+              <p class="route-description" id="routeDescription">
+                Выезд по пр. Байдибек би → поворот на ул. Рыскулова → съезд на Тамерлановское шоссе, 48Б. Свободный правый заезд на территорию.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stylized Interactive Vector City Map of Shymkent -->
+          <div class="city-map-card">
+            <div class="map-top-bar">
+              <span>SHYMKENT CITY SCHEME</span>
+              <span id="mapEtaBadge" class="tabular-nums">ETA: 12 МИН</span>
+            </div>
+            <svg viewBox="0 0 600 380" class="shymkent-map" role="img" aria-label="Схема проезда к автосервису TURAN AUTO в Шымкенте">
+              <!-- Stylized city blocks -->
+              <rect x="20" y="20" width="560" height="340" rx="12" fill="#111317" stroke="rgba(243,240,234,0.08)"/>
+              <!-- Secondary streets -->
+              <path d="M40 110 H560 M40 200 H560 M40 290 H560 M150 40 V340 M310 40 V340 M470 40 V340" stroke="rgba(243,240,234,0.06)" stroke-width="1"/>
+              <!-- Main Shymkent Arteries -->
+              <path d="M60 80 L230 175 L230 330" fill="none" stroke="rgba(243,240,234,0.22)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M90 250 L520 195" fill="none" stroke="rgba(243,240,234,0.22)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M360 55 L340 325" fill="none" stroke="rgba(243,240,234,0.18)" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M480 65 L350 185" fill="none" stroke="rgba(243,240,234,0.18)" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Active animated route paths -->
+              <path id="routePath-nursat" class="map-route-path is-active" d="M480 65 L350 185 L230 175 L152 132" fill="none" stroke="#E35B26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="routePath-plaza" class="map-route-path" d="M346 218 L230 175 L152 132" fill="none" stroke="#E35B26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="routePath-mkr11" class="map-route-path" d="M510 275 L346 218 L230 175 L152 132" fill="none" stroke="#E35B26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Street Labels -->
+              <text x="64" y="68" fill="#8A909B" font-size="11" font-family="sans-serif">Тамерлановское ш.</text>
+              <text x="368" y="88" fill="#8A909B" font-size="11" font-family="sans-serif">пр. Байдибек би</text>
+              <text x="242" y="246" fill="#8A909B" font-size="11" font-family="sans-serif">пр. Тауке Хана</text>
+              <text x="165" y="196" fill="#8A909B" font-size="11" font-family="sans-serif">ул. Рыскулова</text>
+
+              <!-- Landmarks -->
+              <g class="map-landmark">
+                <circle cx="480" cy="65" r="5" fill="#C89F5D"/>
+                <text x="455" y="50" fill="#F3F0EA" font-size="12" font-weight="600">мкр. Нурсат</text>
+              </g>
+              <g class="map-landmark">
+                <circle cx="346" cy="218" r="5" fill="#C89F5D"/>
+                <text x="360" y="222" fill="#F3F0EA" font-size="12" font-weight="600">Shymkent Plaza</text>
+              </g>
+              <g class="map-landmark">
+                <circle cx="510" cy="275" r="5" fill="#C89F5D"/>
+                <text x="456" y="298" fill="#F3F0EA" font-size="12" font-weight="600">11-й мкр.</text>
+              </g>
+
+              <!-- Destination Pin: TURAN AUTO -->
+              <g transform="translate(152, 132)">
+                <circle r="18" fill="rgba(227,91,38,0.22)" class="dest-pulse"/>
+                <circle r="8" fill="#E35B26" stroke="#F3F0EA" stroke-width="2"/>
+                <rect x="-54" y="-38" width="108" height="24" rx="4" fill="#1E2127" stroke="#E35B26" stroke-width="1"/>
+                <text x="0" y="-22" text-anchor="middle" fill="#F3F0EA" font-size="11" font-weight="700">TURAN AUTO</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS & FAQ -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">06 / ОТЗЫВЫ ВЛАДЕЛЬЦЕВ И ВОПРОСЫ</span>
+            <h2 class="section-title">Реальные кейсы с дорог Шымкента</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid reveal">
+          <article class="review-card">
+            <div class="review-head">
+              <strong>Ерлан К.</strong>
+              <span>Toyota Camry 70 · 2.5</span>
+            </div>
+            <p>«В июле начала греться коробка и слабеть кондиционер. В двух местах предлагали сразу менять компрессор. Здесь сняли оба радиатора, вымыли войлок пыли, перезаправили фреон — всё летает даже в +43°C. Видео скинули в WhatsApp.»</p>
+            <span class="review-tag">Охлаждение + АКПП · 2GIS</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <strong>Динара С.</strong>
+              <span>Hyundai Tucson · 2021</span>
+            </div>
+            <p>«Очень чистый цех, спокойно можно подождать машину с кофе. Сделали ТО, проточку дисков и 3D-развал — вибрация при торможении на Тамерлановском шоссе полностью пропала. Чек вышел ровно по калькулятору.»</p>
+            <span class="review-tag">Тормоза и 3D-развал · 2GIS</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <strong>Бахтияр М.</strong>
+              <span>Lexus LX570</span>
+            </div>
+            <p>«Перед дальней дорогой в Алматы загнал на полную проверку ходовой и электрики. Нашли надрыв пыльника и подсевший датчик положения кузова. Запчасти были прямо на складе, отдали за 3 часа.»</p>
+            <span class="review-tag">Пневмоподвеска · Постоянный клиент</span>
+          </article>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-block reveal" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Можно ли приехать со своими запчастями или подобрать всё у вас?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Да, вы можете приехать со своими запчастями — мы дадим гарантию на выполненные работы. Если заказываете детали через наш склад (оригинал Toyota/Hyundai/VAG или проверенные бренды KYB, Denso, Mahle), гарантия 12 месяцев распространяется и на запчасть, и на установку.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Есть ли оплата через Kaspi QR / Kaspi Red и документы для юрлиц?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Принимаем оплату через Kaspi QR, карты Visa/Mastercard, наличный расчёт, а также работаем с корпоративными автопарками Шымкента по безналичному расчёту с полным пакетом ЭСФ и АВР.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Как быстро можно попасть на диагностику без ожидания?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>По предварительной записи вы заезжаете в бокс ровно в назначенное время. Обычно на сегодня или завтра есть 2–3 свободных окна. Для срочных поломок работает дежурный эвакуатор.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <span class="section-index">БЫСТРАЯ ЗАПИСЬ</span>
+            <h2>Забронируйте подъёмник на удобное время</h2>
+            <p>Оставьте заявку — мастер-приёмщик перезвонит или напишет в WhatsApp за 5 минут и назовёт точную смету под ваш VIN.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg open-booking-btn">Записаться сейчас</button>
+            <a href="tel:+77770484800" class="btn btn-ghost btn-lg tabular-nums">+7 (777) 048-48-00</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>TURAN AUTO · ШЫМКЕНТ</strong>
+        <p>Тамерлановское шоссе, 48Б · Ежедневно 09:00 – 21:00</p>
+      </div>
+      <div class="footer-links">
+        <a href="#diagnostics">Узлы авто</a>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#locations">Карта проезда</a>
+      </div>
+      <div class="footer-copy">
+        <span>Kaspi QR · Безнал · Гарантия 12 мес.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+
+      <div id="bookingFormView">
+        <span class="section-index">ЗАПИСЬ В ТЕХЦЕНТР · ШЫМКЕНТ</span>
+        <h3 id="modalTitle">Бронирование поста</h3>
+        <p class="modal-sub">Мастер свяжется с вами в течение 5 минут и подтвердит время заезда.</p>
+
+        <div class="modal-estimate-banner" id="modalEstimateBanner" hidden>
+          <span>Выбрано в калькуляторе:</span>
+          <strong id="modalEstimateText"></strong>
+        </div>
+
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="form-row">
+            <label for="clientName">Ваше имя</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Арман" required />
+          </div>
+
+          <div class="form-row">
+            <label for="clientPhone">Телефон / WhatsApp</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="+7 (777) 000-00-00" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="carModel">Марка и модель авто</label>
+              <input type="text" id="carModel" name="car" placeholder="Toyota Camry 70" required />
+            </div>
+            <div class="form-row">
+              <label for="visitSlot">Удобное время</label>
+              <select id="visitSlot" name="slot">
+                <option value="Сегодня, ближайшее окно">Сегодня, ближайшее окно</option>
+                <option value="Завтра, утро (09:00 – 13:00)">Завтра, утро (09:00 – 13:00)</option>
+                <option value="Завтра, день (13:00 – 17:00)">Завтра, день (13:00 – 17:00)</option>
+                <option value="Завтра, вечер (17:00 – 20:30)">Завтра, вечер (17:00 – 20:30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="serviceComment">Комментарий или симптом</label>
+            <textarea id="serviceComment" name="comment" rows="2" placeholder="Например: стук спереди справа, нужна заправка кондиционера"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Подтвердить запись</button>
+        </form>
+      </div>
+
+      <!-- Success Ticket View -->
+      <div id="bookingSuccessView" class="booking-success" hidden>
+        <div class="success-badge">ЗАЯВКА ПРИНЯТА</div>
+        <h3>Ждём вас на Тамерлановском шоссе, 48Б</h3>
+        <div class="ticket-box">
+          <div class="ticket-row"><span>Номер брони</span><strong class="tabular-nums" id="ticketId">#SHY-4092</strong></div>
+          <div class="ticket-row"><span>Автомобиль</span><strong id="ticketCar">—</strong></div>
+          <div class="ticket-row"><span>Время заезда</span><strong id="ticketSlot">—</strong></div>
+          <div class="ticket-row"><span>Предв. смета</span><strong class="tabular-nums" id="ticketEstimate">По прайсу</strong></div>
+        </div>
+        <p class="success-note">Мы сохранили вашу заявку со скидкой 10% на первый визит. При необходимости эвакуатора звоните: +7 (777) 048-48-00.</p>
+        <button type="button" class="btn btn-ghost btn-full" id="successCloseBtn">Вернуться на сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
